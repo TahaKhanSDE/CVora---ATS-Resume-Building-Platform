@@ -1,27 +1,24 @@
 {
-  "name": "truth-print-monorepo",
+  "name": "@truthprint/api",
   "version": "0.1.0",
   "private": true,
-  "license": "Apache-2.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "type": "module",
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "lint": "eslint src",
+    "test": "tsx --test src/**/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@truthprint/contracts": "*",
+    "@truthprint/resume-schema": "*",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "dependency-cruiser": "^16.8.0",
-    "eslint": "^9.15.0",
-    "turbo": "^2.3.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
     "typescript": "^5.7.2"
-  },
-  "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
   }
 }

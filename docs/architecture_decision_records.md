@@ -16,6 +16,7 @@ One file per significant decision. Never edit an accepted ADR to change history.
 | 0010 | BYOK Architecture and Client Secret Vault | Accepted |
 | 0011 | Token Optimization Skills, Pre-flight Minification, and BYOK Status Telemetry | Accepted |
 | 0012 | Optional Client-Side RAG Memory for Master Experience Curation | Accepted |
+| 0013 | npm workspaces tooling correction | Accepted |
 
 Template: Context, Decision, Consequences, Revisit when.
 
@@ -340,3 +341,28 @@ A candidate's full experience often contains far more projects, metrics, and ach
 
 ## Revisit when
 Context windows are large and cheap enough that full-profile prompts outperform vector retrieval in quality and cost.
+
+---
+
+# ADR-0013: npm workspaces tooling correction
+
+- Status: Accepted
+- Date: 2026-12-17
+
+## Context
+
+ADR-0002 names `pnpm` as the workspace tool, while the repository's root manifest, lockfile, README, and team decision all use npm. This tooling sentence is inconsistent with the project’s implementation and causes contradictory installation and CI instructions.
+
+## Decision
+
+This record supersedes only the tooling sentence in ADR-0002: TRUTH//PRINT uses **npm workspaces** with Turborepo. All installation, development, build, test, and CI commands must use npm. `pnpm` commands, lockfiles, and pnpm-specific workspace configuration are not permitted.
+
+## Consequences
+
+- `package-lock.json` is the only committed JavaScript lockfile.
+- Workspace manifests declare packages beneath `apps/*` and `packages/*`.
+- Documentation and automation use `npm` commands exclusively.
+
+## Revisit when
+
+The team explicitly approves a new package-management decision in a superseding ADR.
