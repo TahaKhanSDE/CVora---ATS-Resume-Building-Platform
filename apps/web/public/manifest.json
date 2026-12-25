@@ -1,0 +1,9 @@
+{
+  "name": "TRUTH//PRINT",
+  "short_name": "TRUTH//PRINT",
+  "description": "An honest, ATS-ready resume-building platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e6",
+  "theme_color": "#1f1d1b"
+}
